@@ -373,3 +373,15 @@ footer .base { border-top: 1px solid var(--outline-v); margin-top: 28px; padding
   .card, .tbl { border-color: #bbb; break-inside: avoid; }
   th { background: #eee; color: #000; }
 }
+
+/* Flags beside country and continent names (js/flags.js) */
+.flags { display: inline-flex; gap: 4px; margin-inline-end: 8px; vertical-align: -0.12em; flex: none; }
+.flag { display: block; width: 1.4em; height: .95em; border-radius: 3px; box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / .14), rgb(255 255 255 / .2)); }
+.chip .flags { margin-inline-end: 6px; }
+.chip .flag { width: 1.3em; height: .87em; }
+.thead h1 .flags { gap: 6px; margin-inline-end: 12px; vertical-align: 0; }
+.thead h1 .flag { width: 1.1em; height: .74em; border-radius: 4px; }
+.tcard .t-md:has(.flags) { display: flex; flex-direction: column; align-items: flex-start; }
+.tcard .t-md .flags { order: 2; gap: 3px; margin: 3px 0 1px; }
+.tcard .t-md .flag { width: 1.25em; height: .84em; }
+.group > h2 .flags { margin: 0; }

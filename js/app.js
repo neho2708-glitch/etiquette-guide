@@ -190,8 +190,28 @@
     if (m && byId[m[1]]) return { v: m[1], target: h };
     return { v: 'home' };
   }
+  /* Flags beside country and continent names (js/flags.js). Topic and card titles
+     everywhere; inside a page only on the regional topics, so Jewish and Western
+     content is left as it is. */
+  const PLACES = ['asia', 'mideast', 'europe', 'americas', 'gestures', 'tips'];
+  function flagify(root) {
+    if (!window.Flags) return;
+    const regional = PLACES.map(id => `[data-v="${id}"]`).join(',');
+    const P = PLACES.map(id => byId[id]);
+    $$('.tcard', root).forEach(a => { if (P.some(t => a.hash === `#${t.id}`)) Flags.add($('.t-md', a)); });
+    $$('.group', root).forEach(g => { if (P.some(t => g.style.getPropertyValue('--tc') === t.c)) Flags.add($('h2', g), $('h2 > span.small', g)); });
+    $$('.hit .small', root).forEach(el => Flags.add(el));
+    $$(regional, root).forEach(v => {
+      Flags.add($('.thead h1', v));
+      $$('.card h2, .chip', v).forEach(el => Flags.add(el));
+      // On phones a table cell is a two-column grid, so flags and text share one wrapper.
+      $$('td[data-l="מדינה"], td[data-l="איפה היא עלולה להעליב"]', v).forEach(td => { const w = document.createElement('span'); w.append(...td.childNodes); td.append(w); Flags.add(w); });
+      $$('ul.ml li > div > b:first-child', v).forEach(b => { if (!b.previousSibling || !b.previousSibling.textContent.trim()) Flags.add(b.parentNode, b, b); });
+    });
+  }
   function show(html, label, current) {
     $('#main').innerHTML = html;
+    flagify($('#main'));
     document.title = label ? `${label} · ${SITE}` : `${SITE}: יהדות, המערב והעולם`;
     $$('#nav a').forEach(a => { if (a.dataset.v === current) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else a.removeAttribute('aria-current'); });
     const sv = $('#savedBtn'); if (current === 'saved') sv.setAttribute('aria-current', 'page'); else sv.removeAttribute('aria-current');
