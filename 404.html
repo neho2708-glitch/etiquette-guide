@@ -5,14 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>העמוד לא נמצא · מדריך נימוסים</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8fafd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/etiquette-guide/assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1020);--ink:light-dark(#14161f,#eceff8);--soft:light-dark(#4a5068,#a9b0c8);--brand:light-dark(#1d3fbf,#8aa0ff)}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:18px/1.6 Assistant,"Segoe UI",Arial,sans-serif;padding:24px;text-align:center}
-.s{width:120px;height:120px;margin:0 auto 20px;border:3px solid var(--brand);border-radius:20px;display:grid;place-items:center;color:var(--brand);font:800 34px Rubik,Arial,sans-serif;transform:rotate(-6deg);outline:1.5px dashed var(--brand);outline-offset:-12px}
-h1{font:800 34px Rubik,Arial,sans-serif;margin:0 0 8px}p{color:var(--soft);margin:0 0 22px}
-a{display:inline-block;padding:12px 22px;border-radius:24px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700}
+:root{color-scheme:light dark;--bg:light-dark(#f8fafd,#131314);--card:light-dark(#fff,#1e1f20);--ink:light-dark(#1f1f1f,#e3e3e3);--soft:light-dark(#444746,#c4c7c5);--line:light-dark(#c4c7c5,#444746);--primary:light-dark(#0b57d0,#a8c7fa);--on-primary:light-dark(#fff,#062e6f)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,"Segoe UI",Arial,sans-serif;padding:24px;text-align:center}
+main{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:48px 32px;max-width:440px;width:100%}
+.mark{width:72px;height:72px;margin:0 auto 24px;display:block}
+.code{font-size:14px;font-weight:500;letter-spacing:.1em;color:var(--primary);margin:0 0 4px}
+h1{font-size:32px;line-height:40px;font-weight:500;margin:0 0 8px}
+p{color:var(--soft);margin:0 0 28px}
+a{display:inline-flex;align-items:center;height:48px;padding:0 28px;border-radius:24px;background:var(--primary);color:var(--on-primary);text-decoration:none;font-weight:500;font-size:15px}
+a:hover{box-shadow:0 1px 3px rgba(0,0,0,.3)}
+a:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
 </style>
 </head>
-<body><main><div class="s" aria-hidden="true">404</div><h1>העמוד לא נמצא</h1><p>אולי הקישור השתנה. כל המדריך מחכה בדף הראשי.</p><a href="/etiquette-guide/">לדף הראשי</a></main></body>
+<body>
+<main>
+<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#0b57d0"/><circle cx="24" cy="24" r="13" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="24" cy="24" rx="5.5" ry="13" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M11 24h26M13.5 17.5h21M13.5 30.5h21" stroke="#fff" stroke-width="2.4" fill="none"/></svg>
+<p class="code">404</p>
+<h1>העמוד לא נמצא</h1>
+<p>אולי הקישור השתנה. כל המדריך מחכה בדף הראשי.</p>
+<a href="/etiquette-guide/">לדף הראשי</a>
+</main>
+</body>
 </html>
