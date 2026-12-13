@@ -26,12 +26,13 @@
     { id: 'judaism', label: 'יהדות', icon: 'synagogue', c: '#0b57d0', sub: 'שבת, ברכות, כבוד', kind: 'part', part: 0, lead: 'עקרונות, דיבור, כבוד, שולחן, בית כנסת, חגים ואירועי חיים.' },
     { id: 'west', label: 'המערב', icon: 'restaurant', c: '#d93025', sub: 'שולחן, אירוח, עבודה', kind: 'part', part: 1, lead: 'היכרות, שולחן, אירוח, טלפון ועבודה, מרחב ציבורי, לבוש ורגישות.' },
     { id: 'practice', label: 'תרגול', icon: 'quiz', c: '#00897b', sub: 'מה אומרים ומתי', kind: 'practice' },
-    { id: 'asia', label: 'אסיה', icon: 'ramen_dining', c: '#e8710a', sub: '22 מדינות ואזורים', kind: 'region', reg: 0 },
-    { id: 'mideast', label: 'המזרח התיכון ואפריקה', nav: 'מזה״ת ואפריקה', icon: 'coffee', c: '#007b83', sub: '21 מדינות ואזורים', kind: 'region', reg: 1 },
-    { id: 'europe', label: 'אירופה', icon: 'schedule', c: '#5b5fc7', sub: '30 מדינות ואזורים', kind: 'region', reg: 2 },
-    { id: 'americas', label: 'אמריקה ואוקיאניה', nav: 'אמריקה', icon: 'travel_explore', c: '#b3267e', sub: '15 מדינות ואזורים', kind: 'region', reg: 3 },
-    { id: 'gestures', label: 'מחוות', unit: 'מחוות', icon: 'waving_hand', c: '#8430ce', sub: 'שפת גוף בעולם', kind: 'region', reg: 4 },
-    { id: 'tips', label: 'טיפים', unit: 'מדינות', icon: 'payments', c: '#188038', sub: 'טבלה ומחשבון', kind: 'tips', reg: 5 },
+    { id: 'asia', label: 'מזרח אסיה', icon: 'ramen_dining', c: '#e8710a', sub: '21 מדינות ואזורים', kind: 'region', reg: 0 },
+    { id: 'centralasia', label: 'מרכז אסיה', icon: 'landscape', c: '#a15c00', sub: '5 מדינות ה״סטן״', kind: 'region', reg: 1 },
+    { id: 'mideast', label: 'המזרח התיכון ואפריקה', nav: 'מזה״ת ואפריקה', icon: 'coffee', c: '#007b83', sub: '21 מדינות ואזורים', kind: 'region', reg: 2 },
+    { id: 'europe', label: 'אירופה', icon: 'schedule', c: '#5b5fc7', sub: '30 מדינות ואזורים', kind: 'region', reg: 3 },
+    { id: 'americas', label: 'אמריקה ואוקיאניה', nav: 'אמריקה', icon: 'travel_explore', c: '#b3267e', sub: '15 מדינות ואזורים', kind: 'region', reg: 4 },
+    { id: 'gestures', label: 'מחוות', unit: 'מחוות', icon: 'waving_hand', c: '#8430ce', sub: 'שפת גוף בעולם', kind: 'region', reg: 5 },
+    { id: 'tips', label: 'טיפים', unit: 'מדינות', icon: 'payments', c: '#188038', sub: 'טבלה ומחשבון', kind: 'tips', reg: 6 },
     { id: 'rules', label: 'כללי אצבע', icon: 'lightbulb', c: '#5f6368', sub: 'כשלא בטוחים', kind: 'rules' }
   ];
   const byId = Object.fromEntries(TOPICS.map(t => [t.id, t]));
@@ -115,7 +116,7 @@
         <div class="suggest" aria-label="חיפושים נפוצים">${SUGGEST.map(s => `<button class="chip st" type="button" data-suggest="${esc(s)}">${mi('search')}${esc(s)}</button>`).join('')}</div>
         <div class="cta">${last ? `<a class="btn filled lg st" href="#${last.id}">${mi('history')}להמשיך ב${esc(last.label)}</a>` : `<a class="btn filled lg st" href="#judaism">${mi('auto_stories')}להתחיל לקרוא</a>`}<a class="btn tonal lg st" href="#practice">${mi('quiz')}תרגול ברכות</a></div>
       </section>
-      <section class="section" aria-labelledby="topics-h"><div class="sec-head"><h2 class="h-sm" id="topics-h">כל הנושאים</h2><span class="small">${M.items.length} כללים ושורות בעשרה נושאים</span></div>
+      <section class="section" aria-labelledby="topics-h"><div class="sec-head"><h2 class="h-sm" id="topics-h">כל הנושאים</h2><span class="small">${M.items.length} כללים ושורות ב־${TOPICS.length} נושאים</span></div>
         <div class="topics">${TOPICS.map(t => `<a class="tcard st" href="#${t.id}" style="--tc:${t.c}">${ticon(t)}<span><span class="t-md">${t.label}</span><span class="small">${t.sub}</span></span>${mi('chevron_left', 'go')}</a>`).join('')}</div></section>
       <section class="section duo" aria-label="כלל היום וכלים">
         <div class="rod" id="rod"></div>
@@ -194,7 +195,7 @@
   /* Flags beside country and continent names (js/flags.js). Topic and card titles
      everywhere; inside a page only on the regional topics, so Jewish and Western
      content is left as it is. */
-  const PLACES = ['asia', 'mideast', 'europe', 'americas', 'gestures', 'tips'];
+  const PLACES = ['asia', 'centralasia', 'mideast', 'europe', 'americas', 'gestures', 'tips'];
   function flagify(root) {
     if (!window.Flags) return;
     const regional = PLACES.map(id => `[data-v="${id}"]`).join(',');
