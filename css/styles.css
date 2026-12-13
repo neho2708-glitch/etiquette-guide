@@ -280,40 +280,6 @@ td:first-child { font-weight: 600; color: var(--t-ink); }
 .pager a.nx { justify-content: flex-end; text-align: end; grid-column: 2; }
 .pager span { display: block; }
 
-/* quiz */
-.quiz { background: var(--surface); border-radius: 30px; padding: clamp(20px, 3vw, 32px); box-shadow: var(--soft); }
-.qq { font-family: var(--font-d); }
-.qtop { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
-.prog { height: 4px; border-radius: 2px; background: var(--sc-highest); margin: 14px 0 24px; overflow: hidden; }
-.prog i { display: block; height: 100%; background: var(--primary); border-radius: 2px; transition: width .4s var(--ease); }
-.qq { margin: 6px 0 24px; min-height: 2.5em; }
-.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.opt { min-height: 60px; padding: 12px 16px; border-radius: 20px; border: 2px solid var(--outline-v); background: var(--surface); text-align: start; display: flex; gap: 12px; align-items: center; font-size: 16.5px; color: var(--on-surface); transition: transform .2s var(--ease), border-color .2s, background-color .2s; }
-.opt:not(:disabled):hover { transform: translateY(-2px); border-color: var(--primary); }
-.opt .k { width: 30px; height: 30px; border-radius: 10px; background: var(--primary-ct); color: var(--on-primary-ct); display: grid; place-items: center; font: 600 14px/1 var(--font-d); flex: none; }
-.opt.ok { animation: pop .45s cubic-bezier(.3, 1.6, .5, 1); }
-.opt.no { animation: shake .4s var(--ease); }
-@keyframes pop { 40% { transform: scale(1.04); } }
-@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
-.opt .mi { margin-inline-start: auto; }
-.opt.ok { background: var(--ok-ct); color: var(--on-ok-ct); border-color: transparent; }
-.opt.ok .k { background: var(--ok); color: var(--surface); }
-.opt.no { background: var(--err-ct); color: var(--on-err-ct); border-color: transparent; }
-.opt.no .k { background: var(--err); color: var(--surface); }
-.opt:disabled { cursor: default; }
-.opt:disabled:not(.ok):not(.no) { opacity: .6; }
-.qfoot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px; min-height: 40px; }
-.qfoot .exp { flex: 1 1 260px; color: var(--on-variant); font-size: 15px; }
-.qend { text-align: center; padding: 8px 0; }
-.qend .mi { font-size: 48px; color: var(--primary); }
-.qend .score { font: 700 clamp(56px, 9vw, 88px)/1 var(--font-d); margin: 8px 0; background: linear-gradient(120deg, #0b57d0, #b3267e 55%, #e8710a); -webkit-background-clip: text; background-clip: text; color: transparent; animation: pop .6s cubic-bezier(.3, 1.6, .5, 1); }
-.qend .mi { animation: bounce 1.2s cubic-bezier(.3, 1.6, .5, 1) 2; }
-@keyframes bounce { 30% { transform: translateY(-10px) rotate(-8deg); } 60% { transform: none; } }
-.qend ul { text-align: start; margin: 18px auto 0; max-width: 560px; padding-inline-start: 20px; color: var(--on-variant); }
-.qend .row { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
-.aside { display: grid; gap: 12px; }
-.stat { background: var(--sc); border-radius: 20px; padding: 20px; }
-.stat .num { font-size: 40px; font-weight: 300; line-height: 1.1; }
 
 /* fields */
 .fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 12px; }
@@ -408,7 +374,6 @@ footer .base { border-top: 1px solid var(--outline-v); margin-top: 28px; padding
   ul.ml li .acts { flex-direction: column; margin-top: -6px; }
   ul.ml li .acts .icb { width: 36px; height: 36px; }
   ul.ml li .acts .icb .mi { font-size: 20px; }
-  .opts { grid-template-columns: minmax(0, 1fr); }
   .pager { grid-template-columns: minmax(0, 1fr); }
   .pager a.nx { grid-column: 1; }
   footer .grid { grid-template-columns: minmax(0, 1fr); }
@@ -454,3 +419,27 @@ footer .base { border-top: 1px solid var(--outline-v); margin-top: 28px; padding
 .sr-chips .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .subregion.hl .sr-head { box-shadow: 0 0 0 3px var(--tc); }
 @media (max-width: 600px) { .sr-head { padding: 14px 16px; } .sr-head p { font-size: 15px; } }
+
+/* Tip calculator: a button in the app bar opens it as a dialog from any page */
+.tipbtn { height: 40px; min-width: 40px; padding: 0 16px 0 14px; border-radius: 20px; border: 0; display: inline-flex; align-items: center; gap: 6px; background: var(--primary-ct); color: var(--on-primary-ct); font: 500 14px/1 var(--font); white-space: nowrap; }
+.tipbtn .mi { font-size: 20px; }
+.tipbtn[aria-expanded=true] { background: var(--primary); color: var(--on-primary); }
+dialog.sheet { border: 0; padding: 0; background: transparent; width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; color: var(--on-surface); }
+dialog.sheet::backdrop { background: rgb(0 0 0 / .4); backdrop-filter: blur(2px); }
+dialog.sheet[open] { animation: sheet-in .28s var(--ease); }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+dialog.sheet .calc { box-shadow: var(--e3, 0 12px 32px rgb(0 0 0 / .25)); }
+.calc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 20px; }
+.calc-top h2 { margin: 0; display: flex; align-items: center; gap: 8px; font-family: var(--font-d); }
+.calc-top h2 .mi { color: var(--primary); }
+.calc .more { display: inline-flex; align-items: center; gap: 2px; margin-top: 16px; padding: 6px 10px; border-radius: 12px; color: var(--primary); font-weight: 500; text-decoration: none; }
+.tipcta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 16px 20px; margin-bottom: 18px; border-radius: 22px; background: var(--t-soft); }
+.tipcta p { margin: 0; flex: 1 1 280px; line-height: 1.6; }
+@media (max-width: 600px) {
+  .tipbtn { padding: 0; width: 40px; justify-content: center; }
+  .tipbtn .lbl { display: none; }
+  dialog.sheet { width: 100vw; max-width: 100vw; max-height: 92dvh; margin: auto 0 0; }
+  dialog.sheet .calc { border-radius: 28px 28px 0 0; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  @keyframes sheet-in { from { transform: translateY(100%); } }
+}
+@media print { .tipbtn { display: none !important; } }

@@ -25,7 +25,6 @@
   const TOPICS = [
     { id: 'judaism', label: 'יהדות', icon: 'synagogue', c: '#0b57d0', sub: 'שבת, ברכות, כבוד', kind: 'part', part: 0, lead: 'עקרונות, דיבור, כבוד, שולחן, בית כנסת, חגים ואירועי חיים.' },
     { id: 'west', label: 'המערב', icon: 'restaurant', c: '#d93025', sub: 'שולחן, אירוח, עבודה', kind: 'part', part: 1, lead: 'היכרות, שולחן, אירוח, טלפון ועבודה, מרחב ציבורי, לבוש ורגישות.' },
-    { id: 'practice', label: 'תרגול', icon: 'quiz', c: '#00897b', sub: 'מה אומרים ומתי', kind: 'practice' },
     { id: 'asia', label: 'אסיה', icon: 'ramen_dining', c: '#e8710a', sub: '31 מדינות ב־4 אזורים', kind: 'region',
       lead: 'היבשת הגדולה בעולם, בארבעה אזורים: מזרח אסיה, דרום אסיה, דרום־מזרח אסיה ומרכז אסיה. בוחרים אזור מהרשימה או גוללים.',
       groups: [{ reg: 0, icon: 'ramen_dining' }, { reg: 1, icon: 'temple_hindu' }, { reg: 2, icon: 'temple_buddhist' }, { reg: 3, icon: 'landscape' }] },
@@ -81,17 +80,12 @@
       } else if (t.kind === 'rules') {
         const R = D.parts[3]; t.title = R.title;
         t.cards = [{ id: 'rules-1', title: R.title, blocks: R.sections[0].blocks }];
-      } else if (t.kind === 'practice') {
-        t.title = 'תרגול: מה אומרים?';
-        t.intro = ['סבבים של עשר שאלות מתוך טבלת הברכות. אפשר לענות גם במקשים 1–4.'];
       }
       t.cards.forEach(card => index(t, card));
       t.count = items.filter(i => i.topic === t).length;
     });
-    const greet = byId.judaism.cards.find(c => c.blocks.some(b => b.t === 'table'));
     return {
-      title: D.title, intro: D.intro, items, byKey, greet,
-      greetRows: greet.blocks.find(b => b.t === 'table').rows.slice(1).map(r => r.map(plain)).filter(r => r[1]),
+      title: D.title, intro: D.intro, items, byKey,
       tipsRows: byId.tips.tables[0].slice(1).map(r => r.map(plain))
     };
   }
@@ -125,15 +119,14 @@
         <p class="sup">${M.intro}</p>
         <form class="sbar" id="hsearch" role="search"><label for="hq" class="sr">חיפוש בכל המדריך</label>${mi('search', 'lead')}<input id="hq" type="search" placeholder="מה רציתם לדעת? למשל: נעליים ביפן" autocomplete="off" enterkeyhint="search"></form>
         <div class="suggest" aria-label="חיפושים נפוצים">${SUGGEST.map(s => `<button class="chip st" type="button" data-suggest="${esc(s)}">${mi('search')}${esc(s)}</button>`).join('')}</div>
-        <div class="cta">${last ? `<a class="btn filled lg st" href="#${last.id}">${mi('history')}להמשיך ב${esc(last.label)}</a>` : `<a class="btn filled lg st" href="#judaism">${mi('auto_stories')}להתחיל לקרוא</a>`}<a class="btn tonal lg st" href="#practice">${mi('quiz')}תרגול ברכות</a></div>
+        <div class="cta">${last ? `<a class="btn filled lg st" href="#${last.id}">${mi('history')}להמשיך ב${esc(last.label)}</a>` : `<a class="btn filled lg st" href="#judaism">${mi('auto_stories')}להתחיל לקרוא</a>`}<a class="btn tonal lg st" href="#tips" data-tip>${mi('calculate')}מחשבון טיפ</a></div>
       </section>
       <section class="section" aria-labelledby="topics-h"><div class="sec-head"><h2 class="h-sm" id="topics-h">כל הנושאים</h2><span class="small">${M.items.length} כללים ושורות ב־${TOPICS.length} נושאים</span></div>
         <div class="topics">${TOPICS.map(t => `<a class="tcard st" href="#${t.id}" style="--tc:${t.c}">${ticon(t)}<span><span class="t-md">${t.label}</span><span class="small">${t.sub}</span></span>${mi('chevron_left', 'go')}</a>`).join('')}</div></section>
       <section class="section duo" aria-label="כלל היום וכלים">
         <div class="rod" id="rod"></div>
         <div class="tools">
-          <a class="tool st" href="#tips" style="--tc:${byId.tips.c}">${ticon(byId.tips)}<span><span class="t-md">מחשבון טיפ</span><span class="small">כמה משאירים ב־${M.tipsRows.length} מדינות, כולל חלוקה בין סועדים</span></span>${mi('chevron_left')}</a>
-          <a class="tool st" href="#practice" style="--tc:${byId.practice.c}">${ticon(byId.practice)}<span><span class="t-md">תרגול: מה אומרים?</span><span class="small">סבב של 10 שאלות על ברכות וביטויים</span></span>${mi('chevron_left')}</a>
+          <a class="tool st" href="#tips" data-tip style="--tc:${byId.tips.c}">${ticon(byId.tips)}<span><span class="t-md">מחשבון טיפ</span><span class="small">כמה משאירים ב־${M.tipsRows.length} מדינות, כולל חלוקה בין סועדים</span></span>${mi('chevron_left')}</a>
           <a class="tool st" href="#gestures" style="--tc:${byId.gestures.c}">${ticon(byId.gestures)}<span><span class="t-md">מחוות שכדאי להכיר</span><span class="small">מה שתמים בבית ומעליב במקום אחר</span></span>${mi('chevron_left')}</a>
         </div>
       </section>
@@ -159,18 +152,9 @@
     const chipRow = (list, label) => `<div class="row" role="navigation" aria-label="${label}">${list.map(c => `<a class="chip st" href="#${c.id}">${plain(c.title)}</a>`).join('')}</div>`;
     const chips = t.groups ? `<div class="filters">${chipRow(t.groups, 'אזורים בעמוד הזה')}</div>`
       : t.cards.length > 3 ? `<div class="filters">${chipRow(t.cards, 'בנושא הזה')}</div>` : '';
-    if (t.kind === 'practice') {
-      const best = store.get('etq-best', null);
-      inner = `<div class="split"><section class="quiz" id="quiz" aria-live="polite"></section><aside class="aside">
-        <div class="stat"><span class="small">השיא שלכם</span><div class="num" id="best">${best != null ? `${best}/10` : '—'}</div></div>
-        <div class="stat"><span class="t-md">מאיפה השאלות?</span><p class="small" style="margin:6px 0 12px">מהטבלה ״${esc(plain(M.greet.title))}״ בנושא יהדות, כולל מה עונים.</p><a class="btn outlined st" href="#${M.greet.id}">לטבלה המלאה</a></div></aside></div>`;
-    } else if (t.kind === 'tips') {
-      inner = `<div class="split"><section class="calc" aria-labelledby="calc-h"><h2 class="t-lg" id="calc-h">מחשבון טיפ לפי מדינה</h2>
-        <div class="fields"><div class="tf wide"><label for="tc">מדינה</label><select id="tc">${M.tipsRows.map((r, i) => `<option value="${i}">${esc(r[0])}</option>`).join('')}</select></div>
-          <div class="tf"><label for="tb">סכום החשבון</label><input id="tb" type="number" inputmode="decimal" min="0" step="any" value="120"></div>
-          <div class="tf"><label for="tp">סועדים</label><div class="stepper"><button class="icb st" type="button" data-step="-1" aria-label="פחות סועדים">${mi('remove')}</button><input id="tp" type="number" inputmode="numeric" min="1" max="50" step="1" value="1"><button class="icb st" type="button" data-step="1" aria-label="יותר סועדים">${mi('add')}</button></div></div></div>
-        <div class="result" aria-live="polite"><span class="small" style="color:inherit;opacity:.85">טיפ מומלץ</span><div class="big" id="tr"></div><dl id="td"></dl><p class="nt" id="tn"></p></div></section>
-        <div>${table(t.tables[0], 'טיפים במסעדה לפי מדינה')}</div></div>${t.sources.map(p => `<p class="note">${p}</p>`).join('')}`;
+    if (t.kind === 'tips') {
+      inner = `<div class="tipcta"><p>כמה משאירים בכל מדינה, כולל חלוקה בין סועדים. המחשבון זמין גם מכל עמוד, בכפתור שבסרגל העליון.</p><button class="btn filled st" type="button" data-tip>${mi('calculate')}פתיחת המחשבון</button></div>
+        ${table(t.tables[0], 'טיפים במסעדה לפי מדינה')}${t.sources.map(p => `<p class="note">${p}</p>`).join('')}`;
     } else if (t.kind === 'rules') {
       inner = `<ul class="rules">${t.cards[0].blocks[0].items.map((h, ii) => { const k = `rules-1.0.${ii}`; return `<li data-key="${k}" class="${saved.has(k) ? 'saved' : ''}">${h}<div class="acts">${saveBtn(k)}${copyBtn(k)}</div></li>`; }).join('')}</ul>`;
     } else if (t.groups) {
@@ -258,8 +242,6 @@
       const t = byId[v];
       show(viewTopic(t), t.label, v);
       store.set('etq-last', v);
-      if (t.kind === 'practice') quiz.start();
-      if (t.kind === 'tips') calc.init();
     }
     const el = target && document.getElementById(target);
     const f = pendingFocus && $(`[data-key="${CSS.escape(pendingFocus)}"]`);
@@ -295,52 +277,27 @@
     });
   }
 
-  /* ---------- quiz ---------- */
-  const short = t => t.split(/ \(|, ולא| \/ /)[0].trim();
-  const quiz = {
-    s: null,
-    start() {
-      const rows = M.greetRows, replies = rows.filter(r => r[2]);
-      const qs = shuffle(rows).slice(0, 7).map(r => ({ r, reply: false })).concat(shuffle(replies).slice(0, 3).map(r => ({ r, reply: true })));
-      this.s = { qs: shuffle(qs), i: 0, right: 0, misses: [] };
-      this.ask();
-    },
-    ask() {
-      const s = this.s, q = s.qs[s.i], rows = M.greetRows;
-      const ans = short(q.reply ? q.r[2] : q.r[1]);
-      const pool = [...new Set(rows.map(x => short(q.reply ? (x[2] || x[1]) : x[1])))].filter(o => o && o !== ans);
-      q.ans = ans; q.opts = shuffle([ans, ...shuffle(pool).slice(0, 3)]); q.locked = false;
-      $('#quiz').innerHTML = `<div class="qtop"><span class="lbl">שאלה ${s.i + 1} מתוך ${s.qs.length}</span><span class="count" style="--tc:${byId.practice.c}">${mi('check')}${s.right}</span></div>
-        <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${s.qs.length}" aria-valuenow="${s.i}" aria-label="התקדמות"><i style="width:${s.i / s.qs.length * 100}%"></i></div>
-        <p class="small">${q.reply ? `אמרו לכם ${esc(short(q.r[1]))}. מה עונים?` : 'מה אומרים במצב הזה?'}</p><h2 class="h-lg qq">${esc(q.reply ? short(q.r[1]) : q.r[0])}</h2>
-        <div class="opts" role="group" aria-label="תשובות">${q.opts.map((o, i) => `<button class="opt st" type="button" data-opt="${i}"><span class="k">${i + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>
-        <div class="qfoot"><p class="exp" id="exp"></p><button class="btn filled st hide" id="qNext" type="button">${s.i + 1 < s.qs.length ? 'השאלה הבאה' : 'לסיכום'}</button></div>`;
-    },
-    answer(i) {
-      const s = this.s, q = s.qs[s.i]; if (!q || q.locked) return; q.locked = true;
-      const good = q.opts[i] === q.ans;
-      $$('#quiz .opt').forEach((b, j) => {
-        b.disabled = true;
-        if (q.opts[j] === q.ans) { b.classList.add('ok'); b.insertAdjacentHTML('beforeend', mi('check')); }
-        else if (j === i) { b.classList.add('no'); b.insertAdjacentHTML('beforeend', mi('close')); }
-      });
-      if (good) s.right++; else s.misses.push(q);
-      $('#exp').textContent = `${good ? 'נכון!' : 'לא בדיוק.'} ${q.r[0]}: ${q.r[1]}${q.r[2] ? `. עונים: ${q.r[2]}` : ''}`;
-      const n = $('#qNext'); n.classList.remove('hide'); n.focus();
-    },
-    next() {
-      const s = this.s; s.i++;
-      if (s.i < s.qs.length) { this.ask(); return; }
-      const best = Math.max(store.get('etq-best', 0), s.right); store.set('etq-best', best);
-      $('#quiz').innerHTML = `<div class="qend">${mi('emoji_events')}<h2 class="h-sm">${s.right === 10 ? 'מושלם!' : s.right >= 7 ? 'יפה מאוד!' : 'סבב טוב לתרגול'}</h2><div class="score">${s.right}/10</div><p class="small">השיא שלכם: ${best} מתוך 10</p>
-        ${s.misses.length ? `<ul>${s.misses.map(q => `<li>${esc(q.r[0])}: ${esc(q.r[1])}${q.r[2] ? `, ועונים ${esc(q.r[2])}` : ''}</li>`).join('')}</ul>` : ''}
-        <div class="row"><button class="btn filled st" id="qAgain" type="button">${mi('refresh')}סבב חדש</button></div></div>`;
-      const b = $('#best'); if (b) b.textContent = `${best}/10`;
-      $('#qAgain').focus();
-    }
-  };
-
-  /* ---------- tip calculator ---------- */
+  /* ---------- tip calculator: a dialog the top bar opens from any page ---------- */
+  function calcDialog() {
+    const d = document.createElement('dialog');
+    d.id = 'tipDlg'; d.className = 'sheet'; d.setAttribute('aria-labelledby', 'calc-h');
+    d.innerHTML = `<section class="calc"><div class="calc-top"><h2 class="t-lg" id="calc-h">${mi('calculate')}מחשבון טיפ לפי מדינה</h2><button class="icb st" type="button" id="tipClose" aria-label="סגירת המחשבון">${mi('close')}</button></div>
+        <div class="fields"><div class="tf wide"><label for="tc">מדינה</label><select id="tc">${M.tipsRows.map((r, i) => `<option value="${i}">${esc(r[0])}</option>`).join('')}</select></div>
+          <div class="tf"><label for="tb">סכום החשבון</label><input id="tb" type="number" inputmode="decimal" min="0" step="any" value="120"></div>
+          <div class="tf"><label for="tp">סועדים</label><div class="stepper"><button class="icb st" type="button" data-step="-1" aria-label="פחות סועדים">${mi('remove')}</button><input id="tp" type="number" inputmode="numeric" min="1" max="50" step="1" value="1"><button class="icb st" type="button" data-step="1" aria-label="יותר סועדים">${mi('add')}</button></div></div></div>
+        <div class="result" aria-live="polite"><span class="small" style="color:inherit;opacity:.85">טיפ מומלץ</span><div class="big" id="tr"></div><dl id="td"></dl><p class="nt" id="tn"></p></div>
+        <a class="more st" href="#tips" id="tipTable">לטבלה המלאה של ${M.tipsRows.length} מדינות ${mi('chevron_left')}</a></section>`;
+    document.body.append(d);
+    // a click on the backdrop (outside the panel) closes it
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => $('#tipBtn').setAttribute('aria-expanded', 'false'));
+    calc.init();
+  }
+  function openCalc() {
+    const d = $('#tipDlg'); if (!d || d.open) return;
+    d.showModal(); $('#tipBtn').setAttribute('aria-expanded', 'true');
+    $('#tb').focus(); $('#tb').select();
+  }
   const calc = {
     parse(t) {
       const s = t.replace(/\(.*?\)/g, '');
@@ -446,7 +403,6 @@
       const typing = /INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
       if (e.key === '/' && !typing) { e.preventDefault(); $('#q').focus(); return; }
       if (e.key === 'Escape' && !$('#themeMenu').classList.contains('hide')) { themeMenu(false); $('#themeBtn').focus(); return; }
-      if (!typing && $('#quiz') && /^[1-4]$/.test(e.key)) { const b = $(`#quiz [data-opt="${+e.key - 1}"]`); if (b && !b.disabled) b.click(); }
     });
     document.addEventListener('click', e => {
       if (!e.target.closest('#themeMenu, #themeBtn')) themeMenu(false);
@@ -459,10 +415,9 @@
       if (t.dataset.link) { copy(`${location.origin}${location.pathname}#${t.dataset.link}`, 'הקישור הועתק'); return; }
       if (t.dataset.suggest) { $('#q').value = t.dataset.suggest; runSearch(); return; }
       if (t.dataset.focus) { pendingFocus = t.dataset.focus; if (location.hash === t.getAttribute('href')) { e.preventDefault(); route(); } return; }
-      if (t.dataset.opt) { quiz.answer(+t.dataset.opt); return; }
+      if (t.hasAttribute('data-tip') || t.id === 'tipBtn') { e.preventDefault(); openCalc(); return; }
+      if (t.id === 'tipClose' || t.id === 'tipTable') { $('#tipDlg').close(); if (t.id === 'tipClose') return; }
       if (t.dataset.step) { const i = $('#tp'); i.value = Math.min(50, Math.max(1, (parseInt(i.value, 10) || 1) + +t.dataset.step)); calc.run(); return; }
-      if (t.id === 'qNext') { quiz.next(); return; }
-      if (t.id === 'qAgain') { quiz.start(); return; }
       if (t.id === 'rodNext') { ruleOfDay(true); return; }
       if (t.id === 'copyAll') { copy(M.items.filter(i => i.key && saved.has(i.key)).map(i => `• ${i.text} (${i.topic.label})`).join('\n'), 'כל השמורים הועתקו'); return; }
       if (t.id === 'clearAll') {
@@ -492,7 +447,7 @@
     M = build(D);
     $('#nav').innerHTML = `<a href="#home" data-v="home">${mi('home')}ראשי</a>` + TOPICS.map(t => `<a href="#${t.id}" data-v="${t.id}">${mi(t.icon)}${t.nav || t.label}</a>`).join('');
     if (framed) $('#themeBtn').parentElement.classList.add('hide'); else applyTheme(store.get('etq-theme', 'system'));
-    syncBadge(); bind(); route(); registerSW();
+    calcDialog(); syncBadge(); bind(); route(); registerSW();
   }
   function load() {
     $('#main').innerHTML = `<div class="state">${mi('auto_stories')}טוען את המדריך…</div>`;

@@ -1,6 +1,6 @@
 # מדריך נימוסים: יהדות, המערב והעולם
 
-אתר מדריך בעברית לנימוסים ודרך ארץ: יותר מ־1,200 כללים ומנהגים ב־13 נושאים, מכל 197 מדינות העולם, עם חיפוש, שמירת כללים, תרגול ומחשבון טיפ לפי מדינה.
+אתר מדריך בעברית לנימוסים ודרך ארץ: יותר מ־1,200 כללים ומנהגים ב־12 נושאים, מכל 197 מדינות העולם, עם חיפוש, שמירת כללים ומחשבון טיפ לפי מדינה שזמין מכל עמוד.
 
 **לאתר החי:** https://neho2708-glitch.github.io/etiquette-guide/
 
@@ -12,7 +12,6 @@
 |---|---|
 | יהדות | עקרונות, דיבור, כבוד, ברכות לכל מצב, שולחן, אירוח, בית כנסת, חולים ואבלים, חגים |
 | המערב | היכרות, נימוסי שולחן, אירוח ומתנות, טלפון ועבודה, מרחב ציבורי, לבוש, רגישות |
-| תרגול | סבבים של 10 שאלות על הברכות, עם שיא אישי וסיכום טעויות |
 | אסיה, המזרח התיכון ואפריקה, אירופה, אמריקה | מנהגים לפי מדינה |
 | מחוות | מחוות תמימות שעלולות להעליב במדינות אחרות |
 | טיפים | טבלה לפי מדינה ומחשבון עם חלוקה בין סועדים |
@@ -25,7 +24,7 @@
 ```
 index.html              מעטפת הדף, מטא־נתונים ל־SEO ולשיתוף
 css/styles.css          כל העיצוב (בהיר/כהה, מובייל, הדפסה)
-js/app.js               ניתוב, תצוגות, חיפוש, שמורים, תרגול, מחשבון
+js/app.js               ניתוב, תצוגות, חיפוש, שמורים, מחשבון
 data/guide.json         כל התוכן של המדריך
 sw.js                   מטמון לעבודה בלי אינטרנט
 manifest.webmanifest    התקנה כאפליקציה
@@ -64,4 +63,4 @@ python -m http.server 8000
 
 ---
 
-**English:** A Hebrew etiquette guide (Jewish tradition, Western manners, and customs around the world) built as a static, dependency-free site with search, saved rules, a greetings quiz, a per-country tip calculator and offline support. Run locally with `python -m http.server`; content lives in `data/guide.json`.
+**English:** A Hebrew etiquette guide (Jewish tradition, Western manners, and customs around the world) built as a static, dependency-free site with search, saved rules, a per-country tip calculator available from every page and offline support. Run locally with `python -m http.server`; content lives in `data/guide.json`.
