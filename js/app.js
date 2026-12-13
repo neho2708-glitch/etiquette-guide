@@ -96,7 +96,8 @@
   const cardCount = card => card.blocks.reduce((n, b) => n + (b.t === 'list' ? b.items.length : b.t === 'table' ? b.rows.length - 1 : 0), 0);
   const card = c => `<article class="card${c.blocks.some(b => b.t === 'table') ? ' span' : ''}" id="${c.id}" aria-labelledby="${c.id}-h"><header><h2 class="t-lg" id="${c.id}-h">${c.title}</h2><span class="small">${plural(cardCount(c), 'כלל אחד', 'כללים')}</span><button class="icb st" type="button" data-link="${c.id}" aria-label="העתקת קישור אל ${esc(plain(c.title))}">${mi('link')}</button></header>${blocks(c)}</article>`;
   const ticon = (t, cls = '') => `<span class="ticon ${cls}" style="--tc:${t.c}">${mi(t.icon)}</span>`;
-  const thead = t => `<div class="thead"><nav class="crumbs" aria-label="מיקום"><a href="#home">ראשי</a>${mi('chevron_left')}<span>${t.label}</span></nav>${ticon(t)}<div><h1 class="h-lg" tabindex="-1">${t.title}</h1>${t.intro.map(p => `<p>${p}</p>`).join('')}</div>${t.count ? `<span class="count">${t.count} ${t.unit || 'כללים'}</span>` : ''}</div>`;
+  const thead = t => `<div class="thead"><nav class="crumbs" aria-label="מיקום"><a href="#home">ראשי</a>${mi('chevron_left')}<span>${t.label}</span></nav>${ticon(t)}<div><h1 class="h-lg" tabindex="-1">${t.title}</h1>${t.intro.map(p => `<p>${p}</p>`).join('')}</div>${t.count ? `<div class="meta"><span class="count">${mi('auto_stories')}${t.count} ${t.unit || 'כללים'}</span><span class="count">${mi('schedule')}${readMins(t)} דק׳ קריאה</span></div>` : ''}</div>`;
+  const readMins = t => Math.max(1, Math.round(M.items.filter(i => i.topic === t).reduce((n, i) => n + i.text.split(/\s+/).length, 0) / 180));
   const pager = t => {
     const i = TOPICS.indexOf(t), p = TOPICS[i - 1], n = TOPICS[i + 1];
     const a = (x, dir) => `<a class="st ${dir === 'next' ? 'nx' : ''}" href="#${x ? x.id : 'home'}" rel="${dir}">${dir === 'prev' ? mi('chevron_right') : ''}<span><span class="small">${dir === 'prev' ? 'הקודם' : 'הבא'}</span><span class="t-md">${x ? x.label : 'דף ראשי'}</span></span>${dir === 'next' ? mi('chevron_left') : ''}</a>`;
@@ -209,6 +210,14 @@
       $$('ul.ml li > div > b:first-child', v).forEach(b => { if (!b.previousSibling || !b.previousSibling.textContent.trim()) Flags.add(b.parentNode, b, b); });
     });
   }
+  /* Thin bar under the app bar: how far down a topic page the reader is. */
+  function readProgress() {
+    const rb = $('#readbar'); if (!rb) return;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const topic = !!$('#main .thead');
+    rb.classList.toggle('off', !topic || max < 200);
+    rb.style.setProperty('--read', topic && max > 0 ? Math.min(1, scrollY / max).toFixed(3) : 0);
+  }
   function show(html, label, current) {
     $('#main').innerHTML = html;
     flagify($('#main'));
@@ -236,6 +245,7 @@
     else window.scrollTo(0, 0);
     if (!firstRoute) { const h1 = $('#main h1'); if (h1) h1.focus({ preventScroll: true }); }
     pendingFocus = null; firstRoute = false;
+    readProgress();
   }
 
   /* ---------- search ---------- */
@@ -438,7 +448,7 @@
       }
     });
     const fab = $('#fab'), bar = $('#bar');
-    window.addEventListener('scroll', () => { fab.classList.toggle('on', scrollY > 900); bar.classList.toggle('lift', scrollY > 4); }, { passive: true });
+    window.addEventListener('scroll', () => { fab.classList.toggle('on', scrollY > 900); bar.classList.toggle('lift', scrollY > 4); readProgress(); }, { passive: true });
     fab.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); $('#main h1')?.focus({ preventScroll: true }); });
     const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--hh', `${bar.offsetHeight}px`));
     ro.observe(bar);
