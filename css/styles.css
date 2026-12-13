@@ -442,3 +442,15 @@ footer .base { border-top: 1px solid var(--outline-v); margin-top: 28px; padding
 .tcard .t-md .flags { order: 2; gap: 3px; margin: 3px 0 1px; }
 .tcard .t-md .flag { width: 1.25em; height: .84em; }
 .group > h2 .flags { margin: 0; }
+
+/* Categories inside a topic page (the Asia page has four regions) */
+.subregion { margin-top: 28px; scroll-margin-top: calc(var(--hh) + 64px); }
+.subregion:first-of-type { margin-top: 8px; }
+.sr-head { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 24px; background: var(--t-soft); margin-bottom: 12px; }
+.sr-head .ticon { flex: none; width: 44px; height: 44px; border-radius: 14px; }
+.sr-head h2 { font-family: var(--font-d); color: var(--t-ink); }
+.sr-head h2:focus { outline: none; }
+.sr-head p { margin-top: 6px; max-width: 72ch; line-height: 1.7; opacity: .85; }
+.sr-chips .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.subregion.hl .sr-head { box-shadow: 0 0 0 3px var(--tc); }
+@media (max-width: 600px) { .sr-head { padding: 14px 16px; } .sr-head p { font-size: 15px; } }

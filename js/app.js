@@ -26,10 +26,9 @@
     { id: 'judaism', label: 'יהדות', icon: 'synagogue', c: '#0b57d0', sub: 'שבת, ברכות, כבוד', kind: 'part', part: 0, lead: 'עקרונות, דיבור, כבוד, שולחן, בית כנסת, חגים ואירועי חיים.' },
     { id: 'west', label: 'המערב', icon: 'restaurant', c: '#d93025', sub: 'שולחן, אירוח, עבודה', kind: 'part', part: 1, lead: 'היכרות, שולחן, אירוח, טלפון ועבודה, מרחב ציבורי, לבוש ורגישות.' },
     { id: 'practice', label: 'תרגול', icon: 'quiz', c: '#00897b', sub: 'מה אומרים ומתי', kind: 'practice' },
-    { id: 'asia', label: 'מזרח אסיה', icon: 'ramen_dining', c: '#e8710a', sub: '7 מדינות ואזורים', kind: 'region', reg: 0 },
-    { id: 'southasia', label: 'דרום אסיה', icon: 'temple_hindu', c: '#c2185b', sub: '8 מדינות', kind: 'region', reg: 1 },
-    { id: 'seasia', label: 'דרום־מזרח אסיה', icon: 'temple_buddhist', c: '#558b2f', sub: '11 מדינות', kind: 'region', reg: 2 },
-    { id: 'centralasia', label: 'מרכז אסיה', icon: 'landscape', c: '#a15c00', sub: '5 מדינות ה״סטן״', kind: 'region', reg: 3 },
+    { id: 'asia', label: 'אסיה', icon: 'ramen_dining', c: '#e8710a', sub: '31 מדינות ב־4 אזורים', kind: 'region',
+      lead: 'היבשת הגדולה בעולם, בארבעה אזורים: מזרח אסיה, דרום אסיה, דרום־מזרח אסיה ומרכז אסיה. בוחרים אזור מהרשימה או גוללים.',
+      groups: [{ reg: 0, icon: 'ramen_dining' }, { reg: 1, icon: 'temple_hindu' }, { reg: 2, icon: 'temple_buddhist' }, { reg: 3, icon: 'landscape' }] },
     { id: 'mideast', label: 'המזרח התיכון וצפון אפריקה', nav: 'מזה״ת וצפון אפריקה', icon: 'coffee', c: '#007b83', sub: '21 מדינות', kind: 'region', reg: 4 },
     { id: 'africa', label: 'אפריקה', icon: 'wb_sunny', c: '#bf360c', sub: '48 מדינות מדרום לסהרה', kind: 'region', reg: 5 },
     { id: 'europe', label: 'אירופה', icon: 'schedule', c: '#5b5fc7', sub: '48 מדינות', kind: 'region', reg: 6 },
@@ -60,16 +59,23 @@
         t.intro = [t.lead];
         t.cards = D.parts[t.part].sections.map((s, si) => ({ id: `${t.id}-${si + 1}`, title: s.title, blocks: s.blocks }));
       } else if (t.kind === 'region' || t.kind === 'tips') {
-        const s = C[t.reg]; let cur = null, ps = 0;
-        t.title = s.title;
-        s.blocks.forEach(b => {
-          if (b.t === 'p') { (t.kind === 'tips' && ps++ > 0 ? t.sources : t.intro).push(b.h); }
-          else if (b.t === 'table') t.tables.push(b.rows);
-          else if (b.t === 'sub') { cur = { id: `${t.id}-${t.cards.length + 1}`, title: b.h, blocks: [] }; t.cards.push(cur); }
-          else if (b.t === 'list') {
-            if (cur) { cur.blocks.push(b); cur = null; }
-            else b.items.forEach(h => { const m = h.match(/^<b>([^<]+?)<\/b>\s*([\s\S]*)$/); t.cards.push({ id: `${t.id}-${t.cards.length + 1}`, title: m ? m[1].replace(/:\s*$/, '') : '', blocks: [{ t: 'list', items: [m ? m[2].replace(/^:\s*/, '') : h] }] }); });
-          }
+        // A topic with several regions (t.groups) shows each one as a category on the same page.
+        let ps = 0;
+        if (t.groups) t.intro = [t.lead];
+        (t.groups || [{ reg: t.reg }]).forEach((g, gi) => {
+          const s = C[g.reg]; let cur = null;
+          const push = c => { t.cards.push(c); if (t.groups) g.cards.push(c); };
+          if (t.groups) Object.assign(g, { id: `${t.id}-g${gi + 1}`, title: s.title, intro: [], cards: [] });
+          else t.title = s.title;
+          s.blocks.forEach(b => {
+            if (b.t === 'p') { (t.kind === 'tips' && ps++ > 0 ? t.sources : t.groups ? g.intro : t.intro).push(b.h); }
+            else if (b.t === 'table') t.tables.push(b.rows);
+            else if (b.t === 'sub') { cur = { id: `${t.id}-${t.cards.length + 1}`, title: b.h, blocks: [] }; push(cur); }
+            else if (b.t === 'list') {
+              if (cur) { cur.blocks.push(b); cur = null; }
+              else b.items.forEach(h => { const m = h.match(/^<b>([^<]+?)<\/b>\s*([\s\S]*)$/); push({ id: `${t.id}-${t.cards.length + 1}`, title: m ? m[1].replace(/:\s*$/, '') : '', blocks: [{ t: 'list', items: [m ? m[2].replace(/^:\s*/, '') : h] }] }); });
+            }
+          });
         });
         if (t.tables.length) index(t, { id: t.id, title: t.title, blocks: t.tables.map(rows => ({ t: 'table', rows })) });
       } else if (t.kind === 'rules') {
@@ -150,7 +156,9 @@
 
   function viewTopic(t) {
     let inner = '';
-    const chips = t.cards.length > 3 ? `<div class="filters"><div class="row" role="navigation" aria-label="בנושא הזה">${t.cards.map(c => `<a class="chip st" href="#${c.id}">${plain(c.title)}</a>`).join('')}</div></div>` : '';
+    const chipRow = (list, label) => `<div class="row" role="navigation" aria-label="${label}">${list.map(c => `<a class="chip st" href="#${c.id}">${plain(c.title)}</a>`).join('')}</div>`;
+    const chips = t.groups ? `<div class="filters">${chipRow(t.groups, 'אזורים בעמוד הזה')}</div>`
+      : t.cards.length > 3 ? `<div class="filters">${chipRow(t.cards, 'בנושא הזה')}</div>` : '';
     if (t.kind === 'practice') {
       const best = store.get('etq-best', null);
       inner = `<div class="split"><section class="quiz" id="quiz" aria-live="polite"></section><aside class="aside">
@@ -165,6 +173,11 @@
         <div>${table(t.tables[0], 'טיפים במסעדה לפי מדינה')}</div></div>${t.sources.map(p => `<p class="note">${p}</p>`).join('')}`;
     } else if (t.kind === 'rules') {
       inner = `<ul class="rules">${t.cards[0].blocks[0].items.map((h, ii) => { const k = `rules-1.0.${ii}`; return `<li data-key="${k}" class="${saved.has(k) ? 'saved' : ''}">${h}<div class="acts">${saveBtn(k)}${copyBtn(k)}</div></li>`; }).join('')}</ul>`;
+    } else if (t.groups) {
+      inner = t.groups.map(g => `<section class="subregion" id="${g.id}" aria-labelledby="${g.id}-h">
+        <div class="sr-head">${ticon({ c: t.c, icon: g.icon })}<div><h2 class="h-sm" id="${g.id}-h" tabindex="-1">${g.title}</h2>${g.intro.map(p => `<p>${p}</p>`).join('')}</div></div>
+        <div class="sr-chips">${chipRow(g.cards, `מדינות ב${g.title}`)}</div>
+        <div class="cols">${g.cards.map(card).join('')}</div></section>`).join('');
     } else {
       inner = t.tables.map(r => `<div style="margin-bottom:16px">${table(r)}</div>`).join('') + (t.cards.length ? `<div class="cols">${t.cards.map(card).join('')}</div>` : '');
     }
@@ -193,14 +206,18 @@
     if (!h || h === 'home') return { v: 'home' };
     if (h === 'saved') return { v: 'saved' };
     if (byId[h]) return { v: h };
-    const m = h.match(/^([a-z]+)-\d+$/);
+    // The Asian regions were separate pages until they joined the Asia page; old links land on their category.
+    const OLD = { southasia: 'asia-g2', seasia: 'asia-g3', centralasia: 'asia-g4' };
+    const o = h.match(/^([a-z]+)(-\d+)?$/);
+    if (o && OLD[o[1]]) return { v: 'asia', target: OLD[o[1]] };
+    const m = h.match(/^([a-z]+)-g?\d+$/);
     if (m && byId[m[1]]) return { v: m[1], target: h };
     return { v: 'home' };
   }
   /* Flags beside country and continent names (js/flags.js). Topic and card titles
      everywhere; inside a page only on the regional topics, so Jewish and Western
      content is left as it is. */
-  const PLACES = ['asia', 'southasia', 'seasia', 'centralasia', 'mideast', 'africa', 'europe', 'americas', 'southamerica', 'oceania', 'gestures', 'tips'];
+  const PLACES = ['asia', 'mideast', 'africa', 'europe', 'americas', 'southamerica', 'oceania', 'gestures', 'tips'];
   function flagify(root) {
     if (!window.Flags) return;
     const regional = PLACES.map(id => `[data-v="${id}"]`).join(',');
@@ -210,7 +227,7 @@
     $$('.hit .small', root).forEach(el => Flags.add(el));
     $$(regional, root).forEach(v => {
       Flags.add($('.thead h1', v));
-      $$('.card h2, .chip', v).forEach(el => Flags.add(el));
+      $$('.card h2, .chip, .subregion h2', v).forEach(el => Flags.add(el));
       // On phones a table cell is a two-column grid, so flags and text share one wrapper.
       $$('td[data-l="מדינה"], td[data-l="איפה היא עלולה להעליב"]', v).forEach(td => { const w = document.createElement('span'); w.append(...td.childNodes); td.append(w); Flags.add(w); });
       $$('ul.ml li > div > b:first-child', v).forEach(b => { if (!b.previousSibling || !b.previousSibling.textContent.trim()) Flags.add(b.parentNode, b, b); });
