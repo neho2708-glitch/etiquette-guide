@@ -26,13 +26,18 @@
     { id: 'judaism', label: 'יהדות', icon: 'synagogue', c: '#0b57d0', sub: 'שבת, ברכות, כבוד', kind: 'part', part: 0, lead: 'עקרונות, דיבור, כבוד, שולחן, בית כנסת, חגים ואירועי חיים.' },
     { id: 'west', label: 'המערב', icon: 'restaurant', c: '#d93025', sub: 'שולחן, אירוח, עבודה', kind: 'part', part: 1, lead: 'היכרות, שולחן, אירוח, טלפון ועבודה, מרחב ציבורי, לבוש ורגישות.' },
     { id: 'practice', label: 'תרגול', icon: 'quiz', c: '#00897b', sub: 'מה אומרים ומתי', kind: 'practice' },
-    { id: 'asia', label: 'מזרח אסיה', icon: 'ramen_dining', c: '#e8710a', sub: '21 מדינות ואזורים', kind: 'region', reg: 0 },
-    { id: 'centralasia', label: 'מרכז אסיה', icon: 'landscape', c: '#a15c00', sub: '5 מדינות ה״סטן״', kind: 'region', reg: 1 },
-    { id: 'mideast', label: 'המזרח התיכון ואפריקה', nav: 'מזה״ת ואפריקה', icon: 'coffee', c: '#007b83', sub: '21 מדינות ואזורים', kind: 'region', reg: 2 },
-    { id: 'europe', label: 'אירופה', icon: 'schedule', c: '#5b5fc7', sub: '30 מדינות ואזורים', kind: 'region', reg: 3 },
-    { id: 'americas', label: 'אמריקה ואוקיאניה', nav: 'אמריקה', icon: 'travel_explore', c: '#b3267e', sub: '15 מדינות ואזורים', kind: 'region', reg: 4 },
-    { id: 'gestures', label: 'מחוות', unit: 'מחוות', icon: 'waving_hand', c: '#8430ce', sub: 'שפת גוף בעולם', kind: 'region', reg: 5 },
-    { id: 'tips', label: 'טיפים', unit: 'מדינות', icon: 'payments', c: '#188038', sub: 'טבלה ומחשבון', kind: 'tips', reg: 6 },
+    { id: 'asia', label: 'מזרח אסיה', icon: 'ramen_dining', c: '#e8710a', sub: '7 מדינות ואזורים', kind: 'region', reg: 0 },
+    { id: 'southasia', label: 'דרום אסיה', icon: 'temple_hindu', c: '#c2185b', sub: '8 מדינות', kind: 'region', reg: 1 },
+    { id: 'seasia', label: 'דרום־מזרח אסיה', icon: 'temple_buddhist', c: '#558b2f', sub: '11 מדינות', kind: 'region', reg: 2 },
+    { id: 'centralasia', label: 'מרכז אסיה', icon: 'landscape', c: '#a15c00', sub: '5 מדינות ה״סטן״', kind: 'region', reg: 3 },
+    { id: 'mideast', label: 'המזרח התיכון וצפון אפריקה', nav: 'מזה״ת וצפון אפריקה', icon: 'coffee', c: '#007b83', sub: '21 מדינות', kind: 'region', reg: 4 },
+    { id: 'africa', label: 'אפריקה', icon: 'wb_sunny', c: '#bf360c', sub: '48 מדינות מדרום לסהרה', kind: 'region', reg: 5 },
+    { id: 'europe', label: 'אירופה', icon: 'schedule', c: '#5b5fc7', sub: '48 מדינות', kind: 'region', reg: 6 },
+    { id: 'americas', label: 'צפון ומרכז אמריקה והקריביים', nav: 'צפון ומרכז אמריקה', icon: 'travel_explore', c: '#b3267e', sub: '23 מדינות', kind: 'region', reg: 7 },
+    { id: 'southamerica', label: 'דרום אמריקה', icon: 'hiking', c: '#6d4c41', sub: '12 מדינות', kind: 'region', reg: 8 },
+    { id: 'oceania', label: 'אוקיאניה', icon: 'sailing', c: '#0277bd', sub: '14 מדינות', kind: 'region', reg: 9 },
+    { id: 'gestures', label: 'מחוות', unit: 'מחוות', icon: 'waving_hand', c: '#8430ce', sub: 'שפת גוף בעולם', kind: 'region', reg: 10 },
+    { id: 'tips', label: 'טיפים', unit: 'מדינות', icon: 'payments', c: '#188038', sub: 'טבלה ומחשבון', kind: 'tips', reg: 11 },
     { id: 'rules', label: 'כללי אצבע', icon: 'lightbulb', c: '#5f6368', sub: 'כשלא בטוחים', kind: 'rules' }
   ];
   const byId = Object.fromEntries(TOPICS.map(t => [t.id, t]));
@@ -195,7 +200,7 @@
   /* Flags beside country and continent names (js/flags.js). Topic and card titles
      everywhere; inside a page only on the regional topics, so Jewish and Western
      content is left as it is. */
-  const PLACES = ['asia', 'centralasia', 'mideast', 'europe', 'americas', 'gestures', 'tips'];
+  const PLACES = ['asia', 'southasia', 'seasia', 'centralasia', 'mideast', 'africa', 'europe', 'americas', 'southamerica', 'oceania', 'gestures', 'tips'];
   function flagify(root) {
     if (!window.Flags) return;
     const regional = PLACES.map(id => `[data-v="${id}"]`).join(',');
