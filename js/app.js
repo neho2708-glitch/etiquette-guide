@@ -23,7 +23,7 @@
 
   /* topics in navbar order; icons are Material Symbols names */
   const TOPICS = [
-    { id: 'judaism', label: 'יהדות', icon: 'synagogue', c: '#0b57d0', sub: 'שבת, ברכות, כבוד', kind: 'part', part: 0, lead: 'עקרונות, דיבור, כבוד, שולחן, בית כנסת, חגים ואירועי חיים.' },
+    { id: 'judaism', label: 'יהדות', icon: 'synagogue', c: '#0b57d0', sub: 'מנהגים, קהילות וחסידויות', kind: 'part', part: 0, lead: 'עקרונות, דיבור, כבוד, שולחן, בית כנסת, חגים ואירועי חיים, ומה מייחד את אשכנז, ספרד, הציונות הדתית, היישובים והחסידויות.' },
     { id: 'west', label: 'המערב', icon: 'restaurant', c: '#d93025', sub: 'שולחן, אירוח, עבודה', kind: 'part', part: 1, lead: 'היכרות, שולחן, אירוח, טלפון ועבודה, מרחב ציבורי, לבוש ורגישות.' },
     { id: 'asia', label: 'אסיה', icon: 'ramen_dining', c: '#e8710a', sub: '31 מדינות ב־4 אזורים', kind: 'region',
       lead: 'היבשת הגדולה בעולם, בארבעה אזורים: מזרח אסיה, דרום אסיה, דרום־מזרח אסיה ומרכז אסיה. בוחרים אזור מהרשימה או גוללים.',
@@ -57,6 +57,9 @@
         t.title = D.parts[t.part].title.split('–').pop().trim();
         t.intro = [t.lead];
         t.cards = D.parts[t.part].sections.map((s, si) => ({ id: `${t.id}-${si + 1}`, title: s.title, blocks: s.blocks }));
+        // A part may split its cards into categories on the same page (Judaism: rules, communities, the Haredi world).
+        let at = 0;
+        if (D.parts[t.part].groups) t.groups = D.parts[t.part].groups.map((g, gi) => ({ id: `${t.id}-g${gi + 1}`, title: g.title, icon: g.icon, intro: [g.intro], cards: t.cards.slice(at, at += g.n) }));
       } else if (t.kind === 'region' || t.kind === 'tips') {
         // A topic with several regions (t.groups) shows each one as a category on the same page.
         let ps = 0;
