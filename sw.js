@@ -1,6 +1,6 @@
 /* Offline support: the site shell and guide data are cached on first visit.
-   Bump VERSION whenever files change so visitors get the new copy. */
-const VERSION = 'etq-v5';
+   Bump VERSION, and the ?v= numbers in index.html, whenever files change so visitors get the new copy. */
+const VERSION = 'etq-v6';
 const SHELL = [
   './',
   'index.html',
@@ -15,7 +15,8 @@ const SHELL = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's HTTP cache (GitHub Pages lets it keep files for 10 minutes).
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -37,8 +38,12 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
 
   // Own files: network first so updates show at once, cache as fallback offline.
+  // 'no-cache' asks the server whether the file changed (a quick 304 if not) instead of
+  // trusting the browser's 10-minute copy. A navigation request cannot be copied with
+  // options, so it is rebuilt from its URL.
+  const fresh = req.mode === 'navigate' ? new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : new Request(req, { cache: 'no-cache' });
   e.respondWith(
-    fetch(req)
+    fetch(fresh)
       .then(res => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return res; })
       .catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error())))
   );

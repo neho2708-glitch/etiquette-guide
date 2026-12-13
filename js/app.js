@@ -457,7 +457,11 @@
   /* ---------- offline support (GitHub Pages only; embedded previews skip it) ---------- */
   function registerSW() {
     if (!('serviceWorker' in navigator) || location.protocol !== 'https:' || framed) return;
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    // When a new version of the site takes over, reload once so the visitor sees it at once.
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
   }
 
   /* ---------- boot ---------- */
