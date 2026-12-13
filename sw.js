@@ -1,6 +1,6 @@
 /* Offline support: the site shell and guide data are cached on first visit.
    Bump VERSION, and the ?v= numbers in index.html, whenever files change so visitors get the new copy. */
-const VERSION = 'etq-v6';
+const VERSION = 'etq-v7';
 const SHELL = [
   './',
   'index.html',
